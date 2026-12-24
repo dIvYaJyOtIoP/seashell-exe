@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-abyss: #04121f;
+  --color-trench: #0c2b3a;
+  --color-lagoon: #1f7a80;
+  --color-biolume: #72e5d6;
+  --color-pearl: #ede6d8;
+  --color-shell: #c79e7a;
+
+  --font-display: 'Gloock', Georgia, serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100svh;
+    background: var(--color-abyss);
+    color: var(--color-pearl);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-biolume);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .page {
+    width: min(100%, 68rem);
+    margin-inline: auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  .register-rule {
+    border-bottom: 3px double color-mix(in srgb, var(--color-shell) 60%, transparent);
+  }
+
+  .specimen {
+    border: 1px solid color-mix(in srgb, var(--color-shell) 45%, transparent);
+    outline: 1px solid color-mix(in srgb, var(--color-shell) 20%, transparent);
+    outline-offset: 4px;
+    background: var(--color-trench);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 20;
+    background: var(--color-pearl);
+    color: var(--color-abyss);
+    padding: 0.5rem 1rem;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .site-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-around;
+    background: var(--color-trench);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .nav-link {
+    padding: 1rem 0.5rem;
+    border-top: 2px solid transparent;
+  }
+
+  .nav-link[aria-current='page'] {
+    color: var(--color-biolume);
+    border-color: var(--color-biolume);
+  }
+
+  @media (width >= 40rem) {
+    .site-nav {
+      position: static;
+      width: min(100%, 68rem);
+      margin: 0 auto 2.5rem;
+      justify-content: flex-start;
+      gap: 2rem;
+      padding-inline: 1.25rem;
+      background: none;
+    }
+  }
+}
