@@ -1,4 +1,6 @@
 import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Intro } from '../../features/intro/Intro'
+import { useIntro } from '../../features/intro/useIntro'
 import { Motif } from '../ocean/Motif'
 
 const links = [
@@ -9,6 +11,10 @@ const links = [
 ]
 
 export function Layout() {
+  const { show, finish } = useIntro()
+
+  if (show) return <Intro onDone={finish} />
+
   return (
     <>
       <a href="#content" className="skip-link">Skip to content</a>

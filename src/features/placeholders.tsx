@@ -4,7 +4,7 @@ import { PageHeader } from '../components/ui/PageHeader'
 export const Home = () => (
   <>
     <PageHeader title="A New Wave Begins" intro="The Department of Zoology welcomes its freshers." />
-    <EmptyState motif="jellyfish" title="The surface is still calm" message="The opening experience arrives in Stage 3." />
+    <EmptyState motif="jellyfish" title="The tide is coming in" message="Freshers details will appear here once they are confirmed." />
   </>
 )
 
