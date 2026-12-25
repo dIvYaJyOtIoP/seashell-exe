@@ -1,13 +1,14 @@
+
 # Dependencies
 node_modules/
 
 # Production build
 dist/
 
-# Cloudflare / Wrangler
+# Cloudflare local development
 .wrangler/
 
-# Environment secrets
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
@@ -18,6 +19,6 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
-# OS files
+# Operating system
 .DS_Store
 Thumbs.db
