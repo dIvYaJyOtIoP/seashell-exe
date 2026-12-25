@@ -1,0 +1,49 @@
+/* Only transform and opacity are animated, to stay light on phones. */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.ambient.is-paused * { animation-play-state: paused !important; }
+
+.ray { position: absolute; top: -8%; width: max(5rem, 16vw); height: 90%; transform-origin: top; opacity: 0.07; background: linear-gradient(color-mix(in srgb, var(--color-biolume) 70%, var(--color-pearl)), transparent); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+.ray-1 { left: 8%; rotate: 13deg; }
+.ray-2 { left: 66%; rotate: -11deg; }
+.ray-3 { left: 38%; rotate: 3deg; opacity: 0.045; }
+
+.jelly { position: absolute; color: var(--color-biolume); opacity: 0.42; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-biolume) 22%, transparent), transparent); }
+.jelly svg { display: block; width: 100%; overflow: visible; }
+.jelly-1 { width: clamp(4rem, 9vw, 8rem); right: 4%; top: 16%; }
+.jelly-2 { width: clamp(2.5rem, 5vw, 4.5rem); left: 3%; top: 55%; opacity: 0.3; }
+.jelly-3 { width: 3rem; right: 16%; top: 70%; opacity: 0.24; }
+.ambient-deep .jelly { opacity: 0.13; width: 3.5rem; }
+
+.shoal { position: absolute; top: 34%; right: 6%; width: clamp(6rem, 16vw, 13rem); color: var(--color-lagoon); opacity: 0.3; }
+
+.bubble { position: absolute; top: 100%; width: var(--size); height: var(--size); border-radius: 50%; opacity: var(--alpha); border: 1px solid color-mix(in srgb, var(--color-biolume) 60%, transparent); background: radial-gradient(circle at 32% 28%, var(--color-pearl) 0 8%, transparent 24%); }
+
+.speck { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--color-biolume); box-shadow: 0 0 6px 1px color-mix(in srgb, var(--color-biolume) 50%, transparent); opacity: 0.25; }
+
+@media (width < 40rem) {
+  .bubble:nth-of-type(even), .speck:nth-of-type(even), .jelly-3 { display: none; }
+  .jelly { opacity: 0.32; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bubble { animation: bubble-rise linear infinite, bubble-wobble 2.6s ease-in-out infinite alternate; }
+  .speck { animation: speck-glow ease-in-out infinite; }
+  .ray { animation: ray-sway 11s ease-in-out infinite alternate; }
+  .ray-2 { animation-duration: 19s; }
+  .jelly { animation: jelly-swim 16s ease-in-out infinite; }
+  .jelly-2 { animation-duration: 24s; animation-delay: -9s; }
+  .jelly-3 { animation-duration: 21s; animation-delay: -4s; }
+  .shoal { animation: shoal-swim 30s ease-in-out infinite alternate; }
+}
+
+/* With reduced motion, rising bubbles are removed; the rest stays still. */
+@media (prefers-reduced-motion: reduce) { .bubble { display: none; } }
+
+/* animation-duration and delay set per bubble apply to both animations */
+@keyframes bubble-rise { 0% { translate: 0 0; opacity: 0; } 8%, 82% { opacity: var(--alpha); } 50% { translate: var(--drift) -55vh; } 100% { translate: 0 -108vh; opacity: 0; } }
+@keyframes bubble-wobble { from { transform: translateX(-7px) scale(1.06, 0.94); } to { transform: translateX(7px) scale(0.94, 1.06); } }
+@keyframes speck-glow { 50% { opacity: 0.9; translate: 0 -12px; scale: 1.5; } }
+@keyframes ray-sway { to { translate: 7vw 0; opacity: 0.12; } }
+/* Surges upward, then sinks a little, like a swimming stroke. */
+@keyframes jelly-swim { 0%, 100% { translate: 0 0; rotate: -4deg; } 12% { translate: -6px -34px; } 25% { translate: -10px -26px; } 37% { translate: -16px -62px; rotate: 5deg; } 50% { translate: -18px -52px; } 62% { translate: -12px -84px; } 80% { translate: 4px -46px; rotate: -2deg; } }
+@keyframes shoal-swim { to { translate: -22vw 3vh; } }

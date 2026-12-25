@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { Intro } from '../../features/intro/Intro'
 import { useIntro } from '../../features/intro/useIntro'
+import { Ambient, type Scene } from '../ocean/Ambient'
 import { Motif } from '../ocean/Motif'
 
 const links = [
@@ -10,6 +11,14 @@ const links = [
   { to: '/current', label: 'Current' },
 ]
 
+const scenes: Record<string, Scene> = {
+  '/': 'home',
+  '/archive': 'archive',
+  '/deep': 'deep',
+  '/vault': 'vault',
+  '/current': 'current',
+}
+
 export function Layout() {
   const { show, finish } = useIntro()
   const { pathname } = useLocation()
@@ -18,6 +27,7 @@ export function Layout() {
 
   return (
     <>
+      <Ambient key={pathname} scene={scenes[pathname.replace(/(.)\/+$/, '$1')] ?? 'lost'} />
       <a href="#content" className="skip-link">Skip to content</a>
 
       <header className="page flex items-center pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
