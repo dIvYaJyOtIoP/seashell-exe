@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, ScrollRestoration } from 'react-router'
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { Intro } from '../../features/intro/Intro'
 import { useIntro } from '../../features/intro/useIntro'
 import { Motif } from '../ocean/Motif'
@@ -12,6 +12,7 @@ const links = [
 
 export function Layout() {
   const { show, finish } = useIntro()
+  const { pathname } = useLocation()
 
   if (show) return <Intro onDone={finish} />
 
@@ -32,9 +33,15 @@ export function Layout() {
         ))}
       </nav>
 
-      <main id="content" className="page pb-28 sm:pb-16">
-        <Outlet />
+      <main id="content" tabIndex={-1} className="page">
+        <div key={pathname} className="view">
+          <Outlet />
+        </div>
       </main>
+      <footer className="page footer">
+        <p className="font-display text-lg">SEASHELL.EXE</p>
+        <p>Department of Zoology · A New Wave Begins.</p>
+      </footer>
       <ScrollRestoration />
     </>
   )

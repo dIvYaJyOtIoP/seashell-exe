@@ -1,19 +1,11 @@
 # SEASHELL.EXE: project state
-Zoology Department Freshers site. "A New Wave Begins." Static, no backend.
-
-## Stage
-Stage 2 (foundation) rebuilt. Back up to GitHub and verify before Stage 3.
+Static React site for the Zoology Department Freshers. No backend.
 
 ## Done
-Config, design tokens, fonts, routing, layout, motifs, empty states, favicon, wrangler.jsonc
+Intro, home, archive (search and batch filter), The Deep, Treasure Vault, The Current, 404, footer.
 
-## Decisions
-- Deep-ocean natural history museum style; premium, not textbook-like
-- Pearl Archive is a specimen catalogue (SE-001 numbering planned)
-- Roll numbers optional; no contact details; never invent information
+## Editing content
+All content is in src/data/site.ts. Images go in public/. Never invent details; publish only with permission.
 
-## Missing
-Student list, faculty, schedule, photos, event date, deadline, college name
-
-## Next
-Stage 3: opening experience and homepage
+## Remaining
+Add real content, test on real phones, deploy on Cloudflare, make the QR code from the final address.
